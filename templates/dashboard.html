@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Team Task Manager</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="main">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2><i class="fa-solid fa-layer-group"></i> Task Manager</h2>
+
+        <a href="#"><i class="fa-solid fa-chart-line"></i> Dashboard</a>
+        <a href="#"><i class="fa-solid fa-list"></i> Tasks</a>
+        <a href="#"><i class="fa-solid fa-folder"></i> Projects</a>
+        <a href="/logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+    </div>
+
+    <!-- Content -->
+    <div class="content">
+
+        <div class="topbar">
+            <h2>Welcome 👋</h2>
+        </div>
+
+        <!-- Stats -->
+        <div class="stat-box">
+    <h2>{{ tasks|length }}</h2>
+    <p>Total Tasks</p>
+</div>
+
+<div class="stat-box">
+    <h2>{{ completed }}</h2>
+    <p>Completed</p>
+</div>
+
+<div class="stat-box">
+    <h2>{{ pending }}</h2>
+    <p>Pending</p>
+</div>
+        <!-- Create Task -->
+        <div class="card">
+            <h3><i class="fa-solid fa-plus"></i> Create Task</h3>
+
+            <form method="POST" action="/create_task">
+
+                <input name="title" placeholder="Task Title" required>
+                <input name="desc" placeholder="Description" required>
+
+                <label>Assign User</label>
+                <select name="assigned_to">
+                    {% for user in users %}
+                    <option value="{{ user[0] }}">{{ user[1] }}</option>
+                    {% endfor %}
+                </select>
+
+                <label>Select Project</label>
+                <select name="project_id">
+                    {% for project in projects %}
+                    <option value="{{ project[0] }}">{{ project[1] }}</option>
+                    {% endfor %}
+                </select>
+
+                <button>Create Task</button>
+            </form>
+        </div>
+
+        <!-- Tasks -->
+        <div class="card">
+            <h3><i class="fa-solid fa-tasks"></i> Tasks</h3>
+
+            {% for task in tasks %}
+            <div class="task">
+
+                <div style="display:flex; justify-content:space-between;">
+                    <strong>{{ task[1] }}</strong>
+
+                    <span class="status 
+                    {% if task[5]=='done' %}done
+                    {% elif task[5]=='pending' %}pending
+                    {% else %}progress
+                    {% endif %}">
+                    {{ task[5] }}
+                    </span>
+                </div>
+
+                <p>{{ task[2] }}</p>
+
+                <form method="POST" action="/update_task/{{ task[0] }}">
+                    <select name="status">
+                        <option>pending</option>
+                        <option>in-progress</option>
+                        <option>done</option>
+                    </select>
+                    <button>Update</button>
+                </form>
+
+            </div>
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

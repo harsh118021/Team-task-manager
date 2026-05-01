@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+    <h1 style="text-align:center;">
+<i class="fa-solid fa-layer-group"></i> Team Task Manager
+</h1>
+<head>
+    <title>Login</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body>
+
+<div class="container">
+    <div class="card" style="max-width:400px; margin:auto; margin-top:100px;">
+
+        <h2 style="text-align:center;">
+            <i class="fa-solid fa-right-to-bracket"></i> Login
+        </h2>
+
+        <form method="POST">
+
+            <label><i class="fa-solid fa-envelope"></i> Email</label>
+            <input name="email" placeholder="Enter your email" required>
+
+            <label><i class="fa-solid fa-lock"></i> Password</label>
+            <input name="password" type="password" placeholder="Enter password" required>
+
+            <button>
+                <i class="fa-solid fa-sign-in-alt"></i> Login
+            </button>
+
+        </form>
+
+        <p style="text-align:center;">Don't have an account?</p>
+        <div style="text-align:center;">
+            <a href="/signup">Signup</a>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

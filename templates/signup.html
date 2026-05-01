@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Signup</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body>
+
+<div class="container">
+    <div class="card" style="max-width:400px; margin:auto; margin-top:80px;">
+
+        <h2 style="text-align:center;">
+            <i class="fa-solid fa-user-plus"></i> Signup
+        </h2>
+
+        <form method="POST">
+
+            <label><i class="fa-solid fa-user"></i> Name</label>
+            <input name="name" placeholder="Enter your name" required>
+
+            <label><i class="fa-solid fa-envelope"></i> Email</label>
+            <input name="email" placeholder="Enter your email" required>
+
+            <label><i class="fa-solid fa-lock"></i> Password</label>
+            <input name="password" type="password" required>
+
+            <label><i class="fa-solid fa-user-tag"></i> Role</label>
+            <select name="role">
+                <option value="admin">Admin</option>
+                <option value="member">Member</option>
+            </select>
+
+            <button>
+                <i class="fa-solid fa-user-check"></i> Signup
+            </button>
+
+        </form>
+
+        <div style="text-align:center;">
+            <a href="/login">Login</a>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
